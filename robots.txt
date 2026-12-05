@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohamedsoultan7710-blip.github.io/nour/sitemap.xml

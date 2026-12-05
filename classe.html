@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نور – ألعاب القسم</title>
+<meta name="description" content="ألعاب القسم في نور: مسابقة المجموعات، كل المجموعات معًا، مبارزة السبورة، مطر الكلمات وعجلة الأسماء.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/nour.css">
+<style>
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-block:20px}
+.mode{display:grid;gap:8px;align-content:start;text-align:start;padding:20px;border-radius:22px;border:0;background:var(--card);cursor:pointer;box-shadow:0 10px 30px -18px rgba(30,20,110,.5);border-top:7px solid var(--k);min-height:170px}
+.mode b{font-family:"Baloo Bhaijaan 2";font-size:24px;color:var(--k)}
+.mode svg{width:56px;height:56px}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;padding-block:20px 40px}
+.board{background:var(--night);color:#fff;border-radius:22px;padding:16px;display:grid;gap:8px;align-content:start}
+.board h3{color:var(--gold);font-size:20px}
+.tm{display:grid;gap:2px;padding:10px 12px;border-radius:14px;background:var(--night2);transition:transform .2s;border-inline-start:6px solid var(--k)}
+.tm .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tm.turn{background:var(--gold);color:#2a1f00;transform:scale(1.03)}
+.tm b{font-size:24px;font-family:"Baloo Bhaijaan 2";font-variant-numeric:tabular-nums}
+.tm small{opacity:.8;font-size:13px}
+.turnban{background:var(--night);color:#fff;border-radius:18px;padding:12px 18px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.turnban strong{color:var(--gold);font-size:24px;font-family:"Baloo Bhaijaan 2"}
+.gbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.gb{min-height:72px;border:0;border-radius:18px;color:#fff;font-weight:800;font-size:20px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25);font-family:"Baloo Bhaijaan 2"}
+.gb[disabled]{opacity:.3}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.grp{border-radius:16px;padding:10px;background:var(--soft);border-inline-start:6px solid var(--k)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.chips span{background:var(--card);border-radius:99px;padding:0 10px;font-size:14px}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-block:16px 30px}
+.side{display:grid;gap:10px;align-content:start}
+.sidehead{border-radius:18px;padding:10px 16px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sidehead strong{font-family:"Baloo Bhaijaan 2";font-size:24px}
+.sidehead b{font-family:"Baloo Bhaijaan 2";font-size:30px}
+.duel .qtext{font-size:clamp(19px,2.4vw,28px)}
+.duel .ch{min-height:66px;font-size:clamp(17px,2vw,22px)}
+.duel .rain{height:clamp(340px,58vh,520px)}
+.count{position:fixed;inset:0;display:grid;place-items:center;background:rgba(16,12,70,.7);z-index:45;font-family:"Baloo Bhaijaan 2";font-size:clamp(120px,24vw,240px);color:var(--gold);font-weight:800}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:20px 0}
+.pod{width:min(30%,180px);text-align:center;display:grid;gap:6px}
+.pod .blk{border-radius:16px 16px 6px 6px;display:grid;place-items:center;font-family:"Baloo Bhaijaan 2";font-size:40px;font-weight:800;color:#2a1f00}
+.pod .nm{font-weight:800;font-size:18px;overflow-wrap:anywhere}
+.wheelbox{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:center;padding-block:20px 40px}
+.wheel{position:relative;width:min(100%,480px);aspect-ratio:1;justify-self:center}
+.wheel canvas{width:100%;height:100%;display:block}
+.wheel .ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-inline:18px solid transparent;border-top:34px solid var(--bad);filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.picked{font-family:"Baloo Bhaijaan 2";font-size:clamp(40px,7vw,72px);color:var(--gold);text-align:center;font-weight:800}
+@media(max-width:860px){.cl,.wheelbox{grid-template-columns:1fr}.board{grid-row:1;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.board h3{grid-column:1/-1}}
+@media(max-width:640px){.duel{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="نور"><svg viewBox="0 0 40 54" aria-hidden="true"><circle cx="20" cy="5" r="3.5" fill="none" stroke="#ffc83d" stroke-width="2.4"/><path d="M9 16Q20 4 31 16Z" fill="#ffc83d"/><path d="M8 17h24l4 13-4 14H8L4 30z" fill="#c98a12"/><path d="M11 19h18l3 11-3 12H11L8 30z" fill="#ffe597"/><path d="M8 44h24l-5 7H13z" fill="#ffc83d"/></svg>نور</a>
+  <nav class="nav" aria-label="القائمة"><a href="prof.html">فضاء الأستاذ</a><a href="classe.html" class="on">ألعاب القسم</a><button class="ico" id="snd" type="button" aria-label="الصوت"></button></nav>
+</div></header>
+<main id="app"></main>
+<footer class="foot"><div class="wrap"><span class="q">العلم نور</span><span class="small-t">ألعاب القسم · على السبورة أو الحاسوب</span></div></footer>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/store.js"></script>
+<script>
+{
+const {$,$$,esc,toast,SFX,LEVELS}=N,app=$('#app');
+const GN=['النجوم','القمر','الشمس','الكواكب','المجرّة','المذنّب'],GC=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','#c99400','#e0457b'];
+const D={devoirs:[],classes:[],students:[],logged:false};
+let G=null,cleanup=[];
+const BG={on:false,start(){if(!this.on){this.on=true;N.music.start()}},stop(){if(this.on){this.on=false;N.music.stop()}}};
+const clearAll=()=>{cleanup.forEach(f=>{try{f()}catch(e){}});cleanup=[]};
+async function boot(){try{if(await Store.session()){D.logged=true;[D.devoirs,D.classes,D.students]=await Promise.all([Store.devoirs(),Store.classes(),Store.students()])}}catch(e){}home()}
+const sources=()=>[...D.devoirs.map(d=>({id:d.id,title:d.title,qs:d.questions})),...[3,4,5].map(l=>({id:'b'+l,title:'أسئلة جاهزة – '+LEVELS[l],qs:N.BANK[l]}))];
+const rainSets=()=>sources().flatMap(s=>s.qs.filter(q=>q.t==='rain').map((q,k)=>({id:s.id+'-'+k,title:q.q,sub:s.title,q})));
+const srcSel=(id,val,filter)=>`<select class="in" id="${id}">${sources().map(s=>{const n=s.qs.filter(filter||(()=>1)).length;return n?`<option value="${esc(s.id)}" ${val===s.id?'selected':''}>${esc(s.title)} (${n})</option>`:''}).join('')}</select>`;
+const getSrc=id=>sources().find(s=>s.id===id)||sources()[0];
+const classSel=id=>D.classes.length?`<select class="in" id="${id}"><option value="">— اختر قسمًا —</option>${D.classes.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:'';
+const namesOf=cid=>D.students.filter(s=>s.class_id===cid).map(s=>s.name);
+
+/* ---------- home ---------- */
+const ICONS={turns:'<svg viewBox="0 0 56 56"><circle cx="18" cy="20" r="8" fill="#f9703e"/><circle cx="38" cy="20" r="8" fill="#4c63f5"/><path d="M6 46q12-18 24 0M26 46q12-18 24 0" fill="#ffc83d"/></svg>',buzz:'<svg viewBox="0 0 56 56"><circle cx="28" cy="32" r="18" fill="#e5484d"/><rect x="18" y="12" width="20" height="10" rx="5" fill="#ffc83d"/><path d="M10 10l6 6M46 10l-6 6M28 4v8" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/></svg>',duel:'<svg viewBox="0 0 56 56"><rect x="4" y="8" width="48" height="34" rx="6" fill="#1a1750"/><path d="M28 8v34" stroke="#ffc83d" stroke-width="3"/><circle cx="16" cy="25" r="6" fill="#0fb5a2"/><circle cx="40" cy="25" r="6" fill="#f9703e"/><rect x="24" y="44" width="8" height="8" fill="#1a1750"/></svg>',rain:'<svg viewBox="0 0 56 56"><ellipse cx="28" cy="16" rx="20" ry="10" fill="#9fd0ff"/><rect x="10" y="30" width="16" height="8" rx="4" fill="#4c63f5"/><rect x="30" y="40" width="18" height="8" rx="4" fill="#0fb5a2"/><rect x="18" y="47" width="10" height="7" rx="3.5" fill="#e5484d"/></svg>',wheel:'<svg viewBox="0 0 56 56"><circle cx="28" cy="30" r="22" fill="#ffc83d"/><path d="M28 30L28 8A22 22 0 0 1 47 19z" fill="#4c63f5"/><path d="M28 30L47 41A22 22 0 0 1 28 52z" fill="#f9703e"/><path d="M28 30L9 41A22 22 0 0 1 9 19z" fill="#0fb5a2"/><circle cx="28" cy="30" r="4" fill="#fff"/><path d="M22 2h12l-6 9z" fill="#e5484d"/></svg>'};
+function home(){clearAll();BG.stop();
+  app.innerHTML=`<section class="sky">${N.skyStars(60,12)}<div class="wrap" style="padding-block:28px;color:#fff"><h1 style="font-size:clamp(34px,5vw,54px);color:var(--gold)">ألعاب القسم</h1><p style="color:#d6d3fa;margin-top:6px">اعرض نور على السبورة أو الحاسوب واختر لعبة.${D.logged?'':' <a href="prof.html" style="color:var(--gold)">ادخل كأستاذ</a> لتستعمل واجباتك وأسماء تلاميذك.'}</p></div></section>
+  <div class="wrap"><div class="modes">${[['turns','مجموعات بالدور','مجموعات من 4 إلى 5 تلاميذ، كل مجموعة تجيب في دورها مع الوقت.','var(--c1)'],['buzz','كل المجموعات معًا','السؤال للجميع، والمجموعة التي ترفع يدها أولًا تجيب.','var(--bad)'],['duel','مبارزة السبورة','تلميذان على السبورة، لكل واحد نصف الشاشة.','var(--c3)'],['rain','مطر الكلمات','تتساقط الكلمات، التقط الصحيحة وتجنّب الدخيلة. فرديًا أو مبارزة.','var(--c2)'],['wheel','عجلة الأسماء','من سيذهب إلى السبورة؟ العجلة تختار!','#c99400']].map(([k,t,d,c])=>`<button class="mode" data-m="${k}" type="button" style="--k:${c}">${ICONS[k]}<b>${t}</b><span class="mute">${d}</span></button>`).join('')}</div></div>`;
+  $$('[data-m]').forEach(b=>b.onclick=()=>({turns:setupGroups,buzz:setupGroups,duel:setupDuel,rain:setupRain,wheel:setupWheel})[b.dataset.m](b.dataset.m));
+}
+const back='<button class="btn ghost small" id="bk" type="button">← كل الألعاب</button>';
+const bindBack=()=>{const b=$('#bk');if(b)b.onclick=home};
+
+/* ---------- groups (turns / buzz) ---------- */
+function setupGroups(mode){
+  G={mode,src:sources()[0].id,n:2,names:GN.slice(),members:[],time:30};
+  const draw=()=>{app.innerHTML=`<div class="wrap pad" style="max-width:900px"><div class="row between"><h2>${mode==='turns'?'مجموعات بالدور':'كل المجموعات معًا'}</h2>${back}</div><div class="panel" style="margin-top:14px">
+    <label class="lb" for="src">الأسئلة</label>${srcSel('src',G.src,q=>mode==='turns'||q.t!=='rain')}
+    <div class="two"><div><label class="lb">عدد المجموعات</label><div class="seg" id="gn">${[2,3,4,5,6].map(v=>`<button type="button" data-v="${v}" class="${G.n===v?'on':''}">${v}</button>`).join('')}</div></div>
+    ${mode==='turns'?`<div><label class="lb">الوقت لكل سؤال</label><div class="seg" id="gt">${[[20,'20 ث'],[30,'30 ث'],[45,'45 ث'],[0,'بدون']].map(([v,l])=>`<button type="button" data-v="${v}" class="${G.time===v?'on':''}">${l}</button>`).join('')}</div></div>`:'<div></div>'}</div>
+    ${D.classes.length?`<label class="lb" for="gc">وزّع تلاميذ قسم على المجموعات (اختياري)</label><div class="row">${classSel('gc')}<button class="btn ghost small" id="gd" type="button">وزّع عشوائيًا</button></div>`:''}
+    <div class="groups">${Array.from({length:G.n},(_,k)=>`<div class="grp" style="--k:${GC[k]}"><input class="in" data-k="${k}" value="${esc(G.names[k])}" maxlength="24" aria-label="اسم المجموعة ${k+1}"><div class="chips">${(G.members[k]||[]).map(m=>`<span>${esc(m)}</span>`).join('')}</div></div>`).join('')}</div>
+    <div class="row" style="margin-top:18px"><button class="btn gold" id="go" type="button">ابدأ ✦</button></div></div></div>`;
+    bindBack();$('#src').onchange=e=>G.src=e.target.value;
+    $$('#gn button').forEach(b=>b.onclick=()=>{G.n=+b.dataset.v;G.members=[];draw()});
+    $$('#gt button').forEach(b=>b.onclick=()=>{G.time=+b.dataset.v;$$('#gt button').forEach(x=>x.classList.toggle('on',x===b))});
+    $$('.grp input').forEach(i=>i.oninput=()=>G.names[i.dataset.k]=i.value);
+    if($('#gd'))$('#gd').onclick=()=>{const ns=namesOf($('#gc').value);if(!ns.length)return toast('اختر قسمًا فيه تلاميذ');G.n=Math.min(6,Math.max(2,Math.round(ns.length/4.5)));G.members=Array.from({length:G.n},()=>[]);N.shuffle(ns).forEach((m,i)=>G.members[i%G.n].push(m));SFX.whoosh();draw()};
+    $('#go').onclick=()=>{const s=getSrc(G.src),qs=N.clone(s.qs.filter(q=>mode==='turns'||q.t!=='rain'));if(!qs.length)return toast('لا توجد أسئلة مناسبة');
+      G.title=s.title;G.qs=N.shuffle(qs);G.teams=Array.from({length:G.n},(_,k)=>({name:(G.names[k]||'').trim()||'المجموعة '+(k+1),col:GC[k],score:0,members:G.members[k]||[]}));
+      G.turn=0;G.total=mode==='turns'?Math.max(1,Math.ceil(G.qs.length/G.n))*G.n:G.qs.length;BG.start();mode==='turns'?turn():buzz()}};
+  draw();
+}
+const boardHtml=(cur)=>`<aside class="board"><h3>${esc(G.title)}</h3>${G.teams.map((t,k)=>`<div class="tm ${k===cur?'turn':''}" style="--k:${t.col}"><div class="r"><span>${esc(t.name)}</span><b>${t.score}</b></div>${t.members.length?`<small>${esc(t.members.join('، '))}</small>`:''}</div>`).join('')}<button class="btn onnight small" id="stop" type="button">إنهاء اللعبة</button></aside>`;
+function turn(){
+  clearAll();const T=G.teams,ti=G.turn%T.length,team=T[ti],q=N.clone(G.qs[G.turn%G.qs.length]);
+  app.innerHTML=`<div class="wrap cl"><div><div class="turnban"><span>دور: <strong>${esc(team.name)}</strong></span><span class="badge" style="background:var(--night2);color:#fff">السؤال ${G.turn+1} من ${G.total}</span></div>${G.time&&q.t!=='rain'?'<div class="timer" aria-hidden="true"><i id="tb"></i></div>':''}<div class="qcard" id="qc"></div><div id="fb" aria-live="polite"></div></div>${boardHtml(ti)}</div>`;
+  $('#stop').onclick=()=>podium();
+  let left=G.time,iv=null;
+  const finish=N.playQ(q,$('#qc'),(f,ok)=>{if(iv){clearInterval(iv);iv=null}
+    const bonus=G.time&&q.t!=='rain'?Math.round(50*left/G.time):0,pts=Math.round(f*(100+bonus));team.score+=pts;if(q.t!=='rain')ok?SFX.ok():SFX.bad();
+    const at=N.answerText(q),last=G.turn+1>=G.total;
+    $('#fb').innerHTML=`<div class="fb ${ok?'good':'badf'}"><span>${left<=0&&!ok?'انتهى الوقت! ':''}${ok?esc(N.pick(N.PRAISE))+' +'+pts:'لا نقاط هذه المرة.'+(at?' الجواب: «'+esc(at)+'»':'')}</span><button class="btn ${ok?'teal':'gold'}" id="nx" type="button">${last?'النتائج النهائية':'الدور التالي ←'}</button></div>`;
+    $$('.tm b')[ti].textContent=team.score;$('#nx').focus();$('#nx').onclick=()=>{if(last)podium();else{G.turn++;turn()}}},{dur:30});
+  if(G.time&&q.t!=='rain'){const tb=$('#tb');iv=setInterval(()=>{left--;tb.style.width=(100*left/G.time)+'%';if(left<=5&&left>0)SFX.tick();if(left<=0){clearInterval(iv);iv=null;finish()}},1000);cleanup.push(()=>clearInterval(iv))}
+}
+function buzz(){
+  clearAll();const q=G.qs[G.turn],locked=new Set();let who=null,solved=false;
+  app.innerHTML=`<div class="wrap cl"><div><div class="turnban"><span>السؤال للجميع! ارفعوا أيديكم</span><span class="badge" style="background:var(--night2);color:#fff">${G.turn+1} من ${G.total}</span></div><div class="qcard" id="qc"></div><div id="ctl"></div></div>${boardHtml(-1)}</div>`;
+  $('#stop').onclick=()=>podium();N.showQ(q,$('#qc'),false);
+  const ctl=()=>{const last=G.turn+1>=G.total;$('#ctl').innerHTML=solved?`<div class="fb good"><span>${who!=null?'أحسنتم يا '+esc(G.teams[who].name)+'! +100':'الجواب الصحيح ظاهر الآن'}</span><button class="btn teal" id="nx" type="button">${last?'النتائج النهائية':'السؤال التالي ←'}</button></div>`
+    :who==null?`<p class="mute" style="margin-top:14px">اضغط على المجموعة التي رفعت يدها أولًا:</p><div class="gbtns">${G.teams.map((t,k)=>`<button class="gb" data-g="${k}" style="background:${t.col}" type="button" ${locked.has(k)?'disabled':''}>${esc(t.name)}</button>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn ghost small" id="rv" type="button">اكشف الجواب</button></div>`
+    :`<div class="fb" style="background:var(--soft)"><span>تجيب: <b>${esc(G.teams[who].name)}</b></span><div class="row"><button class="btn teal" id="yes" type="button">✓ صحيح</button><button class="btn danger" id="no" type="button">✗ خطأ</button></div></div>`;
+    $$('[data-g]').forEach(b=>b.onclick=()=>{who=+b.dataset.g;SFX.tap();ctl()});
+    if($('#rv'))$('#rv').onclick=()=>{solved=true;who=null;N.showQ(q,$('#qc'),true);ctl()};
+    if($('#yes'))$('#yes').onclick=()=>{G.teams[who].score+=100;SFX.ok();solved=true;N.showQ(q,$('#qc'),true);$$('.tm b')[who].textContent=G.teams[who].score;ctl()};
+    if($('#no'))$('#no').onclick=()=>{SFX.bad();locked.add(who);who=null;if(locked.size>=G.teams.length){solved=true;N.showQ(q,$('#qc'),true)}ctl()};
+    if($('#nx'))$('#nx').onclick=()=>{if(last)podium();else{G.turn++;buzz()}}};
+  ctl();
+}
+
+/* ---------- duel at the board ---------- */
+function countdown(then){let n=3;const c=document.createElement('div');c.className='count';c.textContent=n;document.body.appendChild(c);SFX.tick();const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);c.remove();SFX.whoosh();then()}else{c.textContent=n;SFX.tick()}},800)}
+function setupDuel(){
+  G={src:sources()[0].id,a:'',b:'',n:6};
+  app.innerHTML=`<div class="wrap pad" style="max-width:820px"><div class="row between"><h2>مبارزة السبورة</h2>${back}</div><div class="panel" style="margin-top:14px">
+    <p class="mute">تلميذان أمام الشاشة: لكل واحد نصفها ونفس الأسئلة. النقاط للجواب الصحيح، وإضافية للأسرع.</p>
+    <div class="two"><div><label class="lb" for="na">التلميذ الأول</label><input class="in" id="na" maxlength="24" placeholder="الاسم"></div><div><label class="lb" for="nb">التلميذ الثاني</label><input class="in" id="nb" maxlength="24" placeholder="الاسم"></div></div>
+    ${D.classes.length?`<div class="row" style="margin-top:10px">${classSel('dc')}<button class="btn ghost small" id="rnd" type="button">اختر تلميذين عشوائيًا</button></div>`:''}
+    <label class="lb" for="src">الأسئلة</label>${srcSel('src',G.src)}
+    <label class="lb">عدد الأسئلة</label><div class="seg" id="dn">${[4,6,8,10].map(v=>`<button type="button" data-v="${v}" class="${G.n===v?'on':''}">${v}</button>`).join('')}</div>
+    <div class="row" style="margin-top:18px"><button class="btn gold" id="go" type="button">ابدأ المبارزة ⚔</button></div></div></div>`;
+  bindBack();$$('#dn button').forEach(b=>b.onclick=()=>{G.n=+b.dataset.v;$$('#dn button').forEach(x=>x.classList.toggle('on',x===b))});
+  if($('#rnd'))$('#rnd').onclick=()=>{const ns=N.shuffle(namesOf($('#dc').value));if(ns.length<2)return toast('اختر قسمًا فيه تلميذان على الأقل');$('#na').value=ns[0];$('#nb').value=ns[1];SFX.whoosh()};
+  $('#go').onclick=()=>{const s=getSrc($('#src').value),qs=N.shuffle(s.qs).slice(0,G.n);if(!qs.length)return toast('لا توجد أسئلة');
+    const P=[{name:$('#na').value.trim()||'اللاعب الأول',col:'var(--c3)'},{name:$('#nb').value.trim()||'اللاعب الثاني',col:'var(--c1)'}].map(p=>({...p,score:0,i:0,done:false,secs:0}));
+    G={title:s.title,qs,P};drawDuel()};
+}
+function drawDuel(){
+  clearAll();
+  app.innerHTML=`<div class="wrap"><div class="row between" style="padding-top:14px"><b class="disp" style="font-size:22px">${esc(G.title)}</b><button class="btn ghost small" id="stop" type="button">إنهاء</button></div><div class="duel">${G.P.map((p,k)=>`<section class="side" id="s${k}"><div class="sidehead" style="background:${p.col}"><strong>${esc(p.name)}</strong><span class="badge" data-pr style="background:rgba(0,0,0,.2);color:#fff">1 / ${G.qs.length}</span><b data-sc>0</b></div><div class="qcard" data-q></div><div data-f></div></section>`).join('')}</div></div>`;
+  $('#stop').onclick=()=>duelEnd();
+  const t0=Date.now();BG.start();
+  const step=k=>{const p=G.P[k],box=$('#s'+k);if(!box)return;if(p.i>=G.qs.length){p.done=true;p.secs=(Date.now()-t0)/1000;$('[data-q]',box).innerHTML=`<div class="endbox" style="padding:30px 0">${N.mascot()}<h3>انتهيتَ! ${G.P.every(x=>x.done)?'':'في انتظار المنافس…'}</h3></div>`;$('.mascot',box).style.position='static';if(G.P.every(x=>x.done))setTimeout(duelEnd,900);return}
+    $('[data-pr]',box).textContent=(p.i+1)+' / '+G.qs.length;const qs=Date.now();
+    N.playQ(N.clone(G.qs[p.i]),$('[data-q]',box),(f,ok)=>{const sec=(Date.now()-qs)/1000,pts=Math.round(f*100)+(ok&&G.qs[p.i].t!=='rain'?Math.max(0,Math.round(50-sec*2.5)):0);p.score+=pts;
+      if(G.qs[p.i].t!=='rain')ok?SFX.ok():SFX.bad();$('[data-sc]',box).textContent=p.score;$('[data-f]',box).innerHTML=`<div class="fb ${ok?'good':'badf'}" style="font-size:17px">${ok?'+'+pts:'خطأ'}</div>`;
+      setTimeout(()=>{if(!box.isConnected)return;$('[data-f]',box).innerHTML='';p.i++;step(k)},G.qs[p.i].t==='rain'?1800:1100)},{dur:30,autostart:true})};
+  countdown(()=>{step(0);step(1)});
+}
+function duelEnd(){const [a,b]=G.P;const w=a.score===b.score?(a.secs&&b.secs?(a.secs<=b.secs?a:b):null):(a.score>b.score?a:b);podium(G.P.map(p=>({name:p.name,score:p.score,col:p.col})),w?'الفائز: '+w.name:'تعادل!',drawDuel)}
+
+/* ---------- word rain ---------- */
+function setupRain(){
+  const sets=rainSets();if(!sets.length)return toast('لا توجد مجموعات كلمات');
+  G={set:sets[0].id,mode:'solo',dur:45};
+  const draw=()=>{app.innerHTML=`<div class="wrap pad" style="max-width:820px"><div class="row between"><h2>مطر الكلمات</h2>${back}</div><div class="panel" style="margin-top:14px">
+    <label class="lb" for="rs">مجموعة الكلمات</label><select class="in" id="rs">${sets.map(s=>`<option value="${esc(s.id)}" ${G.set===s.id?'selected':''}>${esc(s.title)} · ${esc(s.sub)}</option>`).join('')}</select>
+    <p class="mute small-t" style="margin-top:6px">لصنع مجموعتك (مثل حقل «البيت»)، أضف سؤال «مطر الكلمات» في واجب من فضاء الأستاذ.</p>
+    <div class="two"><div><label class="lb">اللاعبون</label><div class="seg" id="rm"><button type="button" data-v="solo" class="${G.mode==='solo'?'on':''}">لاعب أو مجموعة</button><button type="button" data-v="duel" class="${G.mode==='duel'?'on':''}">مبارزة (اثنان)</button></div></div>
+    <div><label class="lb">المدة</label><div class="seg" id="rd">${[30,45,60].map(v=>`<button type="button" data-v="${v}" class="${G.dur===v?'on':''}">${v} ث</button>`).join('')}</div></div></div>
+    <div class="two"><div><label class="lb" for="na">${G.mode==='duel'?'اللاعب الأول':'الاسم (اختياري)'}</label><input class="in" id="na" maxlength="24"></div>${G.mode==='duel'?'<div><label class="lb" for="nb">اللاعب الثاني</label><input class="in" id="nb" maxlength="24"></div>':''}</div>
+    <div class="row" style="margin-top:18px"><button class="btn gold" id="go" type="button">ابدأ المطر ☂</button></div></div></div>`;
+    bindBack();$('#rs').onchange=e=>G.set=e.target.value;
+    $$('#rm button').forEach(b=>b.onclick=()=>{G.mode=b.dataset.v;draw()});
+    $$('#rd button').forEach(b=>b.onclick=()=>{G.dur=+b.dataset.v;$$('#rd button').forEach(x=>x.classList.toggle('on',x===b))});
+    $('#go').onclick=()=>{const s=sets.find(x=>x.id===G.set)||sets[0];G.q=s.q;G.P=(G.mode==='duel'?[$('#na').value.trim()||'اللاعب الأول',$('#nb').value.trim()||'اللاعب الثاني']:[$('#na').value.trim()||'']).map((n,k)=>({name:n,col:k?'var(--c1)':'var(--c3)',score:0,done:false}));playRainGame()}};
+  draw();
+}
+function playRainGame(){
+  clearAll();const duel=G.P.length>1;
+  app.innerHTML=`<div class="wrap"><div class="row between" style="padding-top:14px"><b class="disp" style="font-size:22px">مطر الكلمات</b><button class="btn ghost small" id="bk2" type="button">← رجوع</button></div><div class="${duel?'duel':''}" style="${duel?'':'padding-block:16px 30px'}">${G.P.map((p,k)=>`<section class="side" id="r${k}">${p.name?`<div class="sidehead" style="background:${p.col}"><strong>${esc(p.name)}</strong><b data-sc>0</b></div>`:''}<div data-q></div></section>`).join('')}</div></div>`;
+  $('#bk2').onclick=setupRain;
+  const run=()=>G.P.forEach((p,k)=>{const box=$('#r'+k);N.playRain(N.clone(G.q),$('[data-q]',box),(f,ok,x)=>{p.score=x.score;p.done=true;const sc=$('[data-sc]',box);if(sc)sc.textContent=x.score;SFX.win();
+    if(G.P.every(y=>y.done))setTimeout(()=>{if(duel){const [a,b]=G.P;podium(G.P.map(y=>({name:y.name,score:y.score,col:y.col})),a.score===b.score?'تعادل!':'الفائز: '+(a.score>b.score?a:b).name,playRainGame)}else{N.confetti();const o=$('.over',box);if(o)o.insertAdjacentHTML('beforeend','<div class="row" style="justify-content:center;margin-top:14px;position:absolute;bottom:30px;inset-inline:0"><button class="btn gold" id="ag" type="button">مرة أخرى</button></div>');const ag=$('#ag');if(ag)ag.onclick=playRainGame}},1200)},{dur:G.dur,autostart:true})});
+  countdown(run);
+}
+
+/* ---------- name wheel ---------- */
+function setupWheel(){
+  clearAll();let names=['آمنة','يوسف','حليمة','عبد الرحمن','فاطمة','إبراهيم'],rot=0,spinning=false,remove=true;
+  app.innerHTML=`<div class="wrap"><div class="row between" style="padding-top:18px"><h2>عجلة الأسماء</h2>${back}</div><div class="wheelbox"><div><div class="wheel"><canvas id="wc"></canvas><div class="ptr"></div></div><p class="picked" id="pk" aria-live="polite"></p></div>
+    <div class="panel"><label class="lb" for="wn" style="margin-top:0">الأسماء (اسم في كل سطر)</label>${D.classes.length?`<div class="row" style="margin-bottom:8px">${classSel('wcl')}</div>`:''}<textarea class="in" id="wn" style="min-height:200px"></textarea>
+    <label class="row" style="margin-top:10px;cursor:pointer"><input type="checkbox" id="wr" checked style="width:22px;height:22px"> احذف الاسم بعد اختياره</label>
+    <button class="btn gold" id="spin" type="button" style="margin-top:14px;width:100%;min-height:60px;font-size:22px">أدر العجلة ✦</button></div></div></div>`;
+  bindBack();const cv=$('#wc'),ta=$('#wn');ta.value=names.join('\n');
+  const cols=['#f9703e','#4c63f5','#0ea896','#9b51f0','#ffc83d','#e0457b','#3aa0e0','#17a34a'];
+  const draw=()=>{const s=cv.clientWidth,dpr=window.devicePixelRatio||1;cv.width=s*dpr;cv.height=s*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);const r=s/2,n=Math.max(1,names.length),a=2*Math.PI/n;
+    c.clearRect(0,0,s,s);c.save();c.translate(r,r);c.rotate(rot);
+    for(let i=0;i<n;i++){c.beginPath();c.moveTo(0,0);c.arc(0,0,r-4,i*a,(i+1)*a);c.closePath();c.fillStyle=names.length?cols[i%cols.length]:'#ccc';if(n%cols.length===1&&i===n-1&&n>1)c.fillStyle=cols[2];c.fill();c.strokeStyle='#fff';c.lineWidth=3;c.stroke();
+      if(names[i]){c.save();const mid=i*a+a/2,flip=Math.cos(mid+rot)<0;c.rotate(mid);c.fillStyle=cols[i%cols.length]==='#ffc83d'?'#2a1f00':'#fff';c.font=`800 ${Math.max(13,Math.min(26,r*.9/Math.max(4,names[i].length)*1.6,300/n))}px "Baloo Bhaijaan 2",Tajawal`;c.textBaseline='middle';c.direction='ltr';if(flip){c.rotate(Math.PI);c.textAlign='left';c.fillText(names[i],-(r-18),0)}else{c.textAlign='right';c.fillText(names[i],r-18,0)}c.restore()}}
+    c.restore();c.beginPath();c.arc(r,r,r*.12,0,2*Math.PI);c.fillStyle='#fff';c.fill();c.lineWidth=4;c.strokeStyle='#1a1750';c.stroke()};
+  const ro=new ResizeObserver(draw);ro.observe(cv);cleanup.push(()=>ro.disconnect());
+  const sync=()=>{names=ta.value.split('\n').map(x=>x.trim()).filter(Boolean);draw()};
+  ta.oninput=sync;$('#wr').onchange=e=>remove=e.target.checked;
+  if($('#wcl'))$('#wcl').onchange=e=>{const ns=namesOf(e.target.value);if(ns.length){ta.value=ns.join('\n');sync()}};
+  $('#spin').onclick=()=>{if(spinning||!names.length)return;spinning=true;$('#pk').textContent='';const n=names.length,a=2*Math.PI/n,start=rot,target=start+2*Math.PI*(5+Math.random()*3)+Math.random()*2*Math.PI,T=4200,t0=performance.now();let lastSeg=-1;
+    const tick=now=>{const p=Math.min(1,(now-t0)/T),e=1-Math.pow(1-p,3);rot=start+(target-start)*e;draw();const seg=Math.floor((((-Math.PI/2-rot)%(2*Math.PI))+4*Math.PI)%(2*Math.PI)/a);if(seg!==lastSeg){lastSeg=seg;SFX.tick()}
+      if(p<1)requestAnimationFrame(tick);else{spinning=false;const name=names[seg];$('#pk').textContent=name;SFX.win();N.confetti();if(remove){setTimeout(()=>{names.splice(seg,1);ta.value=names.join('\n');draw()},1600)}}};
+    requestAnimationFrame(tick)};
+}
+
+/* ---------- podium ---------- */
+function podium(list,head,again){
+  clearAll();BG.stop();
+  const T=(list||G.teams.map(t=>({name:t.name,score:t.score,col:t.col}))).slice().sort((a,b)=>b.score-a.score);
+  const order=[T[1],T[0],T[2]],H=[130,180,100],place=[2,1,3],bg=['#cfd3e6','var(--gold)','#e9b08a'];
+  app.innerHTML=`<section class="sky">${N.skyStars(70,11)}<div class="wrap pad" style="text-align:center;color:#fff"><h2 style="color:var(--gold)">${esc(head||'مبارك للفائز: '+T[0].name)}</h2>
+    <div class="podium">${order.map((t,k)=>t?`<div class="pod"><div class="nm">${esc(t.name)}</div><div>${t.score} نقطة</div><div class="blk" style="height:${H[k]}px;background:${bg[k]}">${place[k]}</div></div>`:'').join('')}</div></div></section>
+  <div class="wrap pad" style="max-width:640px">${T.length>3?`<div class="panel" style="margin-bottom:16px"><table><tbody>${T.slice(3).map((t,k)=>`<tr><td>${k+4}</td><td>${esc(t.name)}</td><td class="num">${t.score} نقطة</td></tr>`).join('')}</tbody></table></div>`:''}
+  <div class="row" style="justify-content:center"><button class="btn gold" id="re" type="button">العب مرة أخرى</button><button class="btn ghost" id="hm" type="button">كل الألعاب</button></div></div>`;
+  SFX.win();N.confetti();
+  $('#hm').onclick=home;
+  $('#re').onclick=()=>{if(again){G.P.forEach(p=>{p.score=0;p.i=0;p.done=false;p.secs=0});return again()}G.teams.forEach(t=>t.score=0);G.turn=0;G.qs=N.shuffle(G.qs);BG.start();G.mode==='turns'?turn():buzz()};
+}
+boot();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نور – فضاء الأستاذ</title>
+<meta name="description" content="فضاء الأستاذ في نور: أنشئ أقسامك ورموز تلاميذك، وحضّر واجبات العربية في دقيقة، وتابع النتائج.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/nour.css">
+<style>
+.auth{max-width:520px;margin:clamp(20px,5vw,50px) auto}
+.hi{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:20px}
+.hi h1{font-size:clamp(28px,4vw,40px);color:var(--gold)}
+.cgrid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+.clist{display:grid;gap:8px}
+.clist button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;text-align:start}
+.clist button.on{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 12%,var(--card))}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:20px;letter-spacing:.12em;direction:ltr;display:inline-block}
+.sav{width:40px;height:40px;display:block}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.dv{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:10px;box-shadow:0 10px 30px -20px rgba(30,20,110,.5)}
+.qlist{display:grid;gap:8px;margin:12px 0}
+.qi{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 12px;flex-wrap:wrap}
+.qi .tx{flex:1;overflow-wrap:anywhere;min-width:180px}
+.qi .n{font-weight:800;color:var(--c2);flex:none}
+.typebtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.typebtns button{min-height:60px;border-radius:16px;border:0;color:#fff;font-weight:800;cursor:pointer;font-size:16px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.form{border:2px dashed var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.okin{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.savebar{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);padding:12px 0;margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.bank{display:grid;gap:6px;max-height:380px;overflow:auto;padding:4px}
+.bank label{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:10px;cursor:pointer}
+.bank input{width:22px;height:22px;flex:none;margin-top:3px}
+.mx td,.mx th{text-align:center;white-space:nowrap}
+.mx td:first-child,.mx th:first-child{text-align:start;position:sticky;inset-inline-start:0;background:var(--card)}
+.cell{display:inline-block;min-width:52px;border-radius:10px;padding:2px 8px;font-weight:800}
+.g3{background:color-mix(in srgb,var(--ok) 22%,transparent);color:light-dark(#0f6b31,#8ff0b1)}.g2{background:color-mix(in srgb,var(--gold) 35%,transparent)}.g1{background:color-mix(in srgb,var(--bad) 20%,transparent);color:light-dark(#9b1c20,#ffb1b3)}.g0{color:var(--mute)}
+.printarea{display:none}
+@media print{body.printing>*:not(.printarea){display:none!important}body.printing .printarea{display:grid!important;grid-template-columns:1fr 1fr;gap:8mm;padding:6mm}.pc{border:2px dashed #888;border-radius:6mm;padding:5mm;display:grid;grid-template-columns:22mm 1fr;gap:4mm;align-items:center;break-inside:avoid;font-family:Tajawal,sans-serif}.pc .code{font-size:22pt}}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>وضع تجريبي: البيانات محفوظة على هذا الجهاز فقط. لربط نور بالإنترنت، راجع ملف README.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="نور"><svg viewBox="0 0 40 54" aria-hidden="true"><circle cx="20" cy="5" r="3.5" fill="none" stroke="#ffc83d" stroke-width="2.4"/><path d="M9 16Q20 4 31 16Z" fill="#ffc83d"/><path d="M8 17h24l4 13-4 14H8L4 30z" fill="#c98a12"/><path d="M11 19h18l3 11-3 12H11L8 30z" fill="#ffe597"/><path d="M8 44h24l-5 7H13z" fill="#ffc83d"/></svg>نور</a>
+  <nav class="nav" aria-label="القائمة"><a href="prof.html" class="on">فضاء الأستاذ</a><a href="classe.html">ألعاب القسم</a><button class="ico" id="snd" type="button" aria-label="الصوت"></button></nav>
+</div></header>
+<main id="app"></main>
+<footer class="foot"><div class="wrap"><span class="q">العلم نور</span><span class="small-t">فضاء الأستاذ</span></div></footer>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/store.js"></script>
+<script>
+{
+const {$,$$,esc,toast,SFX,TYPES,TCOL,LEVELS}=N,app=$('#app');
+const S={me:null,classes:[],students:[],devoirs:[],results:[],cls:null,ED:null,FORM:null};
+const cName=id=>(S.classes.find(c=>c.id===id)||{}).name||'بدون قسم';
+const confirmBtn=(b,fn)=>{if(b.dataset.sure){fn()}else{const t=b.textContent;b.dataset.sure='1';b.textContent='متأكد؟ اضغط مرة أخرى';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t}},4000)}};
+const fail=e=>toast('خطأ: '+(e&&e.message||'تعذّر الاتصال'));
+
+/* ---------- auth ---------- */
+function viewAuth(mode='in',msg=''){
+  app.innerHTML=`<section class="sky">${N.skyStars(60,4)}<div class="wrap"><div class="panel auth">
+    <div class="seg" id="am"><button type="button" data-m="in" class="${mode==='in'?'on':''}">دخول</button><button type="button" data-m="up" class="${mode==='up'?'on':''}">حساب أستاذ جديد</button></div>
+    <form id="af">${mode==='up'?'<label class="lb" for="nm">الاسم</label><input class="in" id="nm" maxlength="50" required placeholder="الأستاذ …">':''}
+    <label class="lb" for="em">البريد الإلكتروني</label><input class="in" id="em" type="email" required autocomplete="email" dir="ltr">
+    <label class="lb" for="pw">كلمة المرور</label><input class="in" id="pw" type="password" required minlength="6" autocomplete="${mode==='up'?'new-password':'current-password'}" dir="ltr">
+    ${msg?`<p class="${/✓/.test(msg)?'':'err'}" style="margin-top:10px">${esc(msg)}</p>`:''}
+    <div class="row" style="margin-top:16px"><button class="btn gold" type="submit">${mode==='up'?'أنشئ حسابي':'ادخل'}</button>${mode==='in'&&Store.live?'<button class="btn ghost small" type="button" id="fp">نسيت كلمة المرور</button>':''}</div>
+    ${Store.live?'':'<p class="note" style="margin-top:14px">الوضع التجريبي: يكفي أي بريد وكلمة مرور للتجربة، مع قسم ومثال جاهزين.</p>'}</form></div></div></section>`;
+  $$('#am button').forEach(b=>b.onclick=()=>viewAuth(b.dataset.m));
+  if($('#fp'))$('#fp').onclick=async()=>{const em=$('#em').value.trim();if(!em)return viewAuth('in','اكتب بريدك أولًا.');try{await Store.resetPassword(em);viewAuth('in','أرسلنا رابط تغيير كلمة المرور إلى بريدك ✓')}catch(e){viewAuth('in',e.message)}};
+  $('#af').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;
+    try{if(mode==='up'){const r=await Store.signUp(em,pw,$('#nm').value.trim());if(r.needConfirm)return viewAuth('in','تم إنشاء الحساب ✓ افتح بريدك واضغط على رابط التأكيد ثم ادخل.')}else await Store.signIn(em,pw);start()}
+    catch(err){viewAuth(mode,/Invalid login/i.test(err.message)?'البريد أو كلمة المرور غير صحيحة.':err.message)}};
+}
+async function start(){
+  try{S.me=await Store.session()}catch(e){S.me=null}
+  if(!S.me)return viewAuth();
+  await reload();route();
+}
+async function reload(){try{[S.classes,S.students,S.devoirs,S.results]=await Promise.all([Store.classes(),Store.students(),Store.devoirs(),Store.results()]);if(!S.cls||!S.classes.some(c=>c.id===S.cls))S.cls=S.classes[0]?.id||null}catch(e){fail(e)}}
+function route(){if(!S.me)return;const r=location.hash.slice(1)||'classes';
+  app.innerHTML=`<section class="sky">${N.skyStars(40,2)}<div class="wrap hi"><div><h1>مرحبًا ${esc(S.me.name||'أستاذ')}</h1><p style="color:#d6d3fa">${S.classes.length} أقسام · ${S.students.length} تلميذًا · ${S.devoirs.length} واجبات</p></div>
+    <div class="row"><a class="btn gold" href="classe.html">ألعاب القسم ☂</a><button class="btn onnight small" id="lo" type="button">خروج</button></div></div></section>
+  <div class="wrap" style="padding-bottom:40px"><nav class="tabs" aria-label="فضاء الأستاذ">${[['classes','الأقسام والتلاميذ'],['devoirs','الواجبات'],['edit',S.ED&&S.ED.id?'تعديل واجب':'واجب جديد'],['results','النتائج']].map(([k,l])=>`<a href="#${k}" class="${r===k?'on':''}">${l}</a>`).join('')}</nav><div id="pv"></div></div>`;
+  $('#lo').onclick=async()=>{await Store.signOut();S.me=null;location.hash='';viewAuth()};
+  ({classes:drawClasses,devoirs:drawDevoirs,edit:drawEditor,results:drawResults}[r]||drawClasses)();
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- classes & students ---------- */
+function drawClasses(){
+  const pv=$('#pv'),c=S.classes.find(x=>x.id===S.cls),st=S.students.filter(s=>s.class_id===S.cls);
+  pv.innerHTML=`<div class="cgrid"><aside class="panel"><h3 style="margin-bottom:10px">أقسامي</h3><div class="clist">${S.classes.map(x=>`<button type="button" data-c="${x.id}" class="${x.id===S.cls?'on':''}"><span>${esc(x.name)}</span><span class="badge">${S.students.filter(s=>s.class_id===x.id).length}</span></button>`).join('')||'<p class="mute">لا توجد أقسام بعد.</p>'}</div>
+    <form id="cf" style="margin-top:16px"><label class="lb" for="cn">قسم جديد</label><input class="in" id="cn" maxlength="60" placeholder="مثال: الخامس أ" required><select class="in" id="cl" style="margin-top:8px" aria-label="المستوى">${[3,4,5].map(l=>`<option value="${l}">${LEVELS[l]}</option>`).join('')}</select><button class="btn teal" style="margin-top:10px;width:100%" type="submit">أضف القسم</button></form></aside>
+    <section class="panel">${c?`<div class="row between"><div><h2>${esc(c.name)}</h2><p class="mute">${LEVELS[c.level]||''} · ${st.length} تلميذًا</p></div><div class="row"><button class="btn gold small" id="pr" type="button" ${st.length?'':'disabled'}>اطبع بطاقات الدخول</button><button class="btn danger small" id="dc" type="button">احذف القسم</button></div></div>
+      <label class="lb" for="names">أضف تلاميذ (اسم في كل سطر، يمكنك لصق القائمة كاملة)</label><textarea class="in" id="names" placeholder="آمنة&#10;يوسف&#10;حليمة"></textarea><button class="btn teal" id="addst" type="button" style="margin-top:10px">أضف واصنع الرموز</button>
+      ${st.length?`<div class="scroll" style="margin-top:18px"><table class="stack"><thead><tr><th></th><th>التلميذ</th><th>الرمز الشخصي</th><th></th></tr></thead><tbody>${st.map(s=>`<tr><td><span class="sav">${N.avatar(s.avatar)}</span></td><td><b>${esc(s.name)}</b></td><td><span class="code">${esc(s.code)}</span></td><td><div class="row"><button class="btn ghost small" data-cp="${esc(s.code)}" type="button">نسخ</button><button class="btn ghost small" data-rn="${s.id}" type="button">رمز جديد</button><button class="btn danger small" data-ds="${s.id}" type="button">حذف</button></div></td></tr>`).join('')}</tbody></table></div>`:'<p class="mute" style="margin-top:14px">لا يوجد تلاميذ في هذا القسم بعد.</p>'}`
+    :'<h2>ابدأ بإنشاء قسم</h2><p class="mute" style="margin-top:8px">أنشئ قسمًا من اليمين، ثم أضف أسماء التلاميذ ليحصل كل واحد على رمزه الشخصي.</p>'}</section></div>`;
+  $$('[data-c]',pv).forEach(b=>b.onclick=()=>{S.cls=b.dataset.c;drawClasses()});
+  $('#cf').onsubmit=async e=>{e.preventDefault();try{const x=await Store.addClass({name:$('#cn').value.trim(),level:+$('#cl').value});await reload();S.cls=x.id;toast('تم إنشاء القسم ✓');route()}catch(er){fail(er)}};
+  if(!c)return;
+  $('#addst').onclick=async()=>{const names=[...new Set($('#names').value.split('\n').map(x=>x.trim()).filter(Boolean))].map(x=>x.slice(0,40));if(!names.length)return toast('اكتب اسمًا واحدًا على الأقل');try{await Store.addStudents(c.id,names);await reload();toast('أُضيف '+names.length+' تلميذًا ✓');route()}catch(e){fail(e)}};
+  $('#dc').onclick=e=>confirmBtn(e.target,async()=>{try{await Store.delClass(c.id);S.cls=null;await reload();route()}catch(er){fail(er)}});
+  $('#pr').onclick=()=>printCards(c,st);
+  $$('[data-cp]',pv).forEach(b=>b.onclick=()=>N.copy(b.dataset.cp));
+  $$('[data-rn]',pv).forEach(b=>b.onclick=()=>confirmBtn(b,async()=>{try{await Store.renewCode(b.dataset.rn);await reload();drawClasses();toast('رمز جديد ✓ (القديم لم يعد يعمل)')}catch(e){fail(e)}}));
+  $$('[data-ds]',pv).forEach(b=>b.onclick=()=>confirmBtn(b,async()=>{try{await Store.delStudent(b.dataset.ds);await reload();route()}catch(e){fail(e)}}));
+}
+function printCards(c,st){
+  const url=location.href.replace(/prof\.html.*$/,'eleve.html');
+  const p=document.createElement('div');p.className='printarea';
+  p.innerHTML=st.map(s=>`<div class="pc"><div>${N.avatar(s.avatar)}</div><div><b style="font-size:16pt">${esc(s.name)}</b><br>${esc(c.name)}<br>رمزي في نور: <span class="code">${esc(s.code)}</span><br><span style="font-size:9pt;direction:ltr;display:inline-block">${esc(url)}</span></div></div>`).join('');
+  document.body.appendChild(p);document.body.classList.add('printing');
+  const done=()=>{document.body.classList.remove('printing');p.remove();window.removeEventListener('afterprint',done)};
+  window.addEventListener('afterprint',done);window.print();setTimeout(()=>{if(document.body.classList.contains('printing'))done()},60000);
+}
+
+/* ---------- homework list ---------- */
+function drawDevoirs(){
+  const pv=$('#pv');
+  pv.innerHTML=`<div class="panel" style="margin-bottom:18px;background:var(--night);color:#fff"><h3 style="color:var(--gold)">واجب جاهز في نقرة واحدة</h3><p style="color:#d6d3fa;margin:4px 0 12px">اختر القسم، وسيُنشئ نور واجبًا من 8 أسئلة جاهزة لمستواه، فيه مطر الكلمات وكل أنواع الألعاب.</p>
+    <div class="row"><select class="in" id="qc" style="max-width:280px;color:var(--ink)" aria-label="القسم">${S.classes.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><button class="btn gold" id="qm" type="button" ${S.classes.length?'':'disabled'}>أنشئ الواجب</button><a class="btn onnight" href="#edit">أو اكتب أسئلتك</a></div></div>
+    <h2 style="margin-bottom:12px">واجباتي (${S.devoirs.length})</h2>
+    ${S.devoirs.length?`<div class="dlist">${S.devoirs.map(d=>{const n=S.students.filter(s=>s.class_id===d.class_id).length,done=new Set(S.results.filter(r=>r.devoir_id===d.id).map(r=>r.student_id)).size;return`<article class="dv">
+      <div class="row between"><h3>${esc(d.title)}</h3><span class="badge" style="${d.active?'background:var(--ok);color:#fff':''}">${d.active?'منشور':'مخفي'}</span></div>
+      <div class="row" style="gap:6px"><span class="badge">${esc(cName(d.class_id))}</span><span class="badge">${d.questions.length} سؤالًا</span>${d.due?`<span class="badge">آخر أجل ${esc(new Date(d.due).toLocaleDateString('ar-MA'))}</span>`:''}</div>
+      <p><b>${done}</b> من ${n} تلاميذ أنجزوه</p>
+      <div class="row"><button class="btn ghost small" data-a="try" data-i="${d.id}" type="button">جرّب</button><button class="btn ghost small" data-a="ed" data-i="${d.id}" type="button">تعديل</button><button class="btn ghost small" data-a="tg" data-i="${d.id}" type="button">${d.active?'أخفِه':'انشره'}</button><button class="btn danger small" data-a="del" data-i="${d.id}" type="button">حذف</button></div></article>`}).join('')}</div>`
+    :'<div class="panel"><p class="mute">لا توجد واجبات بعد.</p></div>'}`;
+  $('#qm').onclick=async()=>{const c=S.classes.find(x=>x.id===$('#qc').value);if(!c)return;const b=N.BANK[c.level]||N.BANK[3],rain=b.filter(q=>q.t==='rain'),rest=N.shuffle(b.filter(q=>q.t!=='rain')).slice(0,7);
+    try{await Store.saveDevoir({title:'واجب العربية – '+new Date().toLocaleDateString('ar-MA'),level:c.level,class_id:c.id,questions:N.clone(rest.concat(N.pick(rain)||[])),active:true});await reload();toast('تم إنشاء الواجب ونشره للتلاميذ ✓');route()}catch(e){fail(e)}};
+  $$('[data-a]',pv).forEach(b=>b.onclick=async()=>{const d=S.devoirs.find(x=>x.id===b.dataset.i);if(!d)return;const a=b.dataset.a;
+    if(a==='try')tryOut(d);
+    else if(a==='ed'){S.ED={id:d.id,title:d.title,class_id:d.class_id,level:d.level,due:d.due||'',active:d.active,questions:N.clone(d.questions)};S.FORM=null;location.hash='edit'}
+    else if(a==='tg'){try{await Store.saveDevoir({...d,active:!d.active});await reload();route()}catch(e){fail(e)}}
+    else if(a==='del')confirmBtn(b,async()=>{try{await Store.delDevoir(d.id);await reload();route()}catch(e){fail(e)}});});
+}
+function tryOut(d){let i=0;N.dialog(`<div class="row between"><h3>${esc(d.title)}</h3><button class="btn ghost small" data-close type="button">إغلاق</button></div><div class="qcard" id="tq" style="margin-top:12px;box-shadow:none;padding:0"></div><div id="tf"></div>`,(dl)=>{dl.querySelector('.panel').style.width='min(900px,100%)';
+  const go=()=>{if(!dl.isConnected)return;$('#tf',dl).innerHTML='';N.playQ(N.clone(d.questions[i]),$('#tq',dl),(f,ok)=>{const last=i>=d.questions.length-1;$('#tf',dl).innerHTML=`<div class="fb ${ok?'good':'badf'}"><span>${ok?'صحيح':'خطأ'}</span><button class="btn gold" type="button" id="tn">${last?'انتهى':'التالي'}</button></div>`;$('#tn',dl).onclick=()=>{if(last)dl.remove();else{i++;go()}}},{dur:20})};go()})}
+
+/* ---------- editor ---------- */
+function newED(){const c=S.classes.find(x=>x.id===S.cls)||S.classes[0];return{id:null,title:'',class_id:c?.id||null,level:c?.level||3,due:'',active:true,questions:[]}}
+function drawEditor(){
+  if(!S.ED)S.ED=newED();const E=S.ED,pv=$('#pv');
+  pv.innerHTML=`<div class="panel">
+    <div class="two"><div><label class="lb" for="et">عنوان الواجب</label><input class="in" id="et" maxlength="80" value="${esc(E.title)}" placeholder="مثال: الجمع والمفرد"></div>
+    <div><label class="lb" for="ec">القسم</label><select class="in" id="ec">${S.classes.map(c=>`<option value="${c.id}" ${E.class_id===c.id?'selected':''}>${esc(c.name)} – ${LEVELS[c.level]||''}</option>`).join('')}<option value="" ${E.class_id?'':'selected'}>بدون قسم (للتجربة أو لألعاب القسم)</option></select></div></div>
+    <div class="two"><div><label class="lb" for="ed">آخر أجل (اختياري)</label><input class="in" id="ed" type="date" value="${esc(E.due||'')}"></div>
+    <div><label class="lb" for="el">مستوى الأسئلة الجاهزة</label><select class="in" id="el">${[3,4,5].map(l=>`<option value="${l}" ${E.level==l?'selected':''}>${LEVELS[l]}</option>`).join('')}</select></div></div>
+    <h3 style="margin-top:22px">الأسئلة (${E.questions.length})</h3>
+    <div class="qlist">${E.questions.length?E.questions.map((q,k)=>`<div class="qi"><span class="n">${k+1}</span><span class="badge" style="background:${TCOL[q.t]};color:#fff">${TYPES[q.t]}</span><span class="tx">${esc(N.qPreview(q))}</span><button class="btn ghost small" data-up="${k}" type="button" aria-label="إلى الأعلى" ${k?'':'disabled'}>↑</button><button class="btn danger small" data-rm="${k}" type="button" aria-label="حذف السؤال">×</button></div>`).join(''):'<p class="mute">لا توجد أسئلة بعد. اختر نوع سؤال، أو خذ أسئلة جاهزة.</p>'}</div>
+    <h3>أضف سؤالًا</h3><p class="mute small-t" style="margin-bottom:8px">اكتب الجواب الصحيح فقط، ونور يخلط الاختيارات والحروف تلقائيًا.</p>
+    <div class="typebtns">${Object.keys(TYPES).map(k=>`<button type="button" data-t="${k}" style="background:${TCOL[k]}">${TYPES[k]}</button>`).join('')}<button type="button" data-t="bank" style="background:var(--night)">الأسئلة الجاهزة</button></div>
+    <div id="fa"></div>
+    <div class="savebar"><button class="btn gold" id="es" type="button">${E.id?'احفظ التعديلات':'احفظ وانشر للتلاميذ'}</button><button class="btn ghost" id="ex" type="button">ابدأ من جديد</button></div></div>`;
+  const okSave=()=>$('#es').disabled=!(E.title.trim()&&E.questions.length);okSave();
+  $('#et').oninput=e=>{E.title=e.target.value;okSave()};
+  $('#ec').onchange=e=>{E.class_id=e.target.value||null;const c=S.classes.find(x=>x.id===E.class_id);if(c){E.level=c.level;$('#el').value=c.level}};
+  $('#ed').onchange=e=>E.due=e.target.value;
+  $('#el').onchange=e=>{E.level=+e.target.value;if(S.FORM==='bank')drawForm()};
+  $$('[data-rm]',pv).forEach(b=>b.onclick=()=>{E.questions.splice(+b.dataset.rm,1);drawEditor()});
+  $$('[data-up]',pv).forEach(b=>b.onclick=()=>{const k=+b.dataset.up;[E.questions[k-1],E.questions[k]]=[E.questions[k],E.questions[k-1]];drawEditor()});
+  $$('.typebtns button',pv).forEach(b=>b.onclick=()=>{S.FORM=b.dataset.t;drawForm();$('#fa').scrollIntoView({block:'nearest'})});
+  $('#ex').onclick=()=>{S.ED=null;S.FORM=null;route()};
+  $('#es').onclick=async()=>{try{await Store.saveDevoir({...E,title:E.title.trim()});const was=E.id;S.ED=null;S.FORM=null;await reload();toast(was?'تم حفظ التعديلات ✓':'تم نشر الواجب للتلاميذ ✓');location.hash='devoirs'}catch(e){fail(e)}};
+  if(S.FORM)drawForm();
+}
+function drawForm(){
+  const fa=$('#fa'),t=S.FORM,E=S.ED,I=(id,ph,cls='')=>`<input class="in ${cls}" id="${id}" maxlength="120" placeholder="${ph}" autocomplete="off">`;let h='';
+  if(t==='qcm')h=`<label class="lb" for="f1">السؤال</label>${I('f1','مثال: ما ضدّ كلمة «سريع»؟')}<label class="lb" for="f2">الجواب الصحيح</label>${I('f2','بطيء','okin')}<label class="lb">أجوبة خاطئة (واحد على الأقل)</label><div class="two">${I('f3','قوي')}${I('f4','كبير')}${I('f5','جميل')}</div>`;
+  else if(t==='tf')h=`<label class="lb" for="f1">الجملة</label>${I('f1','مثال: «باب» اسم.')}<label class="lb">هذه الجملة</label><div class="seg" id="fv"><button type="button" data-v="1" class="on">صحيحة</button><button type="button" data-v="0">خاطئة</button></div>`;
+  else if(t==='fill')h=`<label class="lb" for="f1">اكتب الجملة كاملة</label>${I('f1','مثال: يشرب الولد الحليب في الصباح.')}<label class="lb" for="f2">الكلمة التي ستختفي</label>${I('f2','الحليب','okin')}<label class="lb">كلمات خاطئة للاختيار</label><div class="two">${I('f3','الخبز')}${I('f4','الكرسي')}</div>`;
+  else if(t==='order')h=`<label class="lb" for="f1">الجملة أو الكلمة الصحيحة</label>${I('f1','جملة ← يرتّب الكلمات، كلمة واحدة ← يرتّب الحروف')}`;
+  else if(t==='match')h=`<label class="lb" for="f0">التعليمة</label>${I('f0','صِل كل كلمة بضدّها')}<label class="lb">الأزواج (اثنان على الأقل)</label>${[1,2,3,4,5].map(k=>`<div class="two" style="margin-bottom:8px">${I('a'+k,'كلمة')}${I('b'+k,'ما يناسبها')}</div>`).join('')}`;
+  else if(t==='rain')h=`<label class="lb" for="f1">التعليمة</label>${I('f1','مثال: التقط كلمات حقل «البيت»')}<div class="two"><div><label class="lb" for="g1">الكلمات الصحيحة (افصل بفاصلة أو سطر)</label><textarea class="in okin" id="g1" placeholder="مروحة، مصباح، سرير، باب، نافذة"></textarea></div><div><label class="lb" for="g2">الكلمات الدخيلة</label><textarea class="in" id="g2" placeholder="أسد، قطار، سحابة"></textarea></div></div><label class="lb">مدة المطر</label><div class="seg" id="fd">${[30,45,60].map(v=>`<button type="button" data-v="${v}" class="${v===45?'on':''}">${v} ثانية</button>`).join('')}</div>`;
+  else if(t==='bank')h=`<p class="mute">أسئلة ${LEVELS[E.level]} (غيّر المستوى من الأعلى). اختر ما تريد:</p><div class="row" style="margin:8px 0"><button class="btn ghost small" id="ball" type="button">اختر الكل</button></div><div class="bank">${(N.BANK[E.level]||[]).map((q,k)=>`<label><input type="checkbox" value="${k}"><span><span class="badge" style="background:${TCOL[q.t]};color:#fff">${TYPES[q.t]}</span> ${esc(N.qPreview(q))}</span></label>`).join('')}</div>`;
+  fa.innerHTML=`<div class="form">${h}<p id="ferr" class="err" style="margin-top:8px"></p><div class="row" style="margin-top:6px"><button class="btn teal" id="fadd" type="button">${t==='bank'?'أضف المحدَّد':'أضف السؤال'}</button><button class="btn ghost" id="fx" type="button">إلغاء</button></div></div>`;
+  $('#fx').onclick=()=>{S.FORM=null;fa.innerHTML=''};
+  let tv=true,dur=45;$$('#fv button').forEach(b=>b.onclick=()=>{tv=b.dataset.v==='1';$$('#fv button').forEach(x=>x.classList.toggle('on',x===b))});
+  $$('#fd button').forEach(b=>b.onclick=()=>{dur=+b.dataset.v;$$('#fd button').forEach(x=>x.classList.toggle('on',x===b))});
+  if($('#ball'))$('#ball').onclick=()=>$$('.bank input',fa).forEach(x=>x.checked=true);
+  const v=id=>($('#'+id)?.value||'').trim(),err=m=>{$('#ferr').textContent=m};
+  ($('#f1')||$('#f0'))?.focus();
+  $('#fadd').onclick=()=>{let q;
+    if(t==='qcm'){const w=[v('f3'),v('f4'),v('f5')].filter(Boolean);if(!v('f1')||!v('f2'))return err('اكتب السؤال والجواب الصحيح.');if(!w.length)return err('أضف جوابًا خاطئًا واحدًا على الأقل.');q={t,q:v('f1'),a:[v('f2'),...w]}}
+    else if(t==='tf'){if(!v('f1'))return err('اكتب الجملة.');q={t,q:v('f1'),v:tv}}
+    else if(t==='fill'){const s=v('f1'),w=v('f2'),ws=[v('f3'),v('f4')].filter(Boolean);if(!s||!w)return err('اكتب الجملة والكلمة التي ستختفي.');if(!s.includes(w))return err('الكلمة غير موجودة في الجملة كما كُتبت.');if(!ws.length)return err('أضف كلمة خاطئة واحدة على الأقل.');q={t,q:s.replace(w,'___'),a:[w,...ws]}}
+    else if(t==='order'){const s=v('f1').replace(/\s+/g,' ');if(!s)return err('اكتب الجملة أو الكلمة.');const wd=s.includes(' ');if((wd?s.split(' '):N.graph(s)).length<2)return err('يجب أن تحتوي على جزأين على الأقل.');q={t,q:wd?'رتّب الكلمات لتكوين جملة':'رتّب الحروف لتكوين كلمة',a:s}}
+    else if(t==='match'){const p=[1,2,3,4,5].map(k=>[v('a'+k),v('b'+k)]).filter(x=>x[0]&&x[1]);if(p.length<2)return err('اكتب زوجين على الأقل.');q={t,q:v('f0')||'صِل كل كلمة بما يناسبها',pairs:p}}
+    else if(t==='rain'){const g=N.splitWords(v('g1')),b=N.splitWords(v('g2'));if(!v('f1'))return err('اكتب التعليمة.');if(g.length<3)return err('اكتب 3 كلمات صحيحة على الأقل.');if(b.length<2)return err('اكتب كلمتين دخيلتين على الأقل.');q={t,q:v('f1'),good:g,bad:b,dur}}
+    else if(t==='bank'){const ks=$$('.bank input:checked',fa).map(x=>+x.value);if(!ks.length)return err('اختر سؤالًا واحدًا على الأقل.');ks.forEach(k=>E.questions.push(N.clone(N.BANK[E.level][k])));toast('أُضيف '+ks.length+' سؤالًا');S.FORM=null;return drawEditor()}
+    E.questions.push(q);SFX.ok();toast('أُضيف السؤال ✓');drawEditor()};
+}
+
+/* ---------- results ---------- */
+function drawResults(){
+  const pv=$('#pv'),c=S.classes.find(x=>x.id===S.cls);
+  const st=S.students.filter(s=>s.class_id===S.cls),dv=S.devoirs.filter(d=>d.class_id===S.cls).slice().reverse();
+  const bestOf=(sid,did)=>{const r=S.results.filter(x=>x.student_id===sid&&x.devoir_id===did);return r.length?{p:Math.max(...r.map(x=>x.score/Math.max(1,x.max))),n:r.length}:null};
+  const rows=st.map(s=>{const cells=dv.map(d=>bestOf(s.id,d.id)),done=cells.filter(Boolean);return{s,cells,done:done.length,avg:done.length?done.reduce((a,x)=>a+x.p,0)/done.length:-1}}).sort((a,b)=>b.avg-a.avg);
+  const sMap=Object.fromEntries(S.students.map(s=>[s.id,s])),dMap=Object.fromEntries(S.devoirs.map(d=>[d.id,d]));
+  const recent=S.results.filter(r=>sMap[r.student_id]?.class_id===S.cls).slice(0,15);
+  pv.innerHTML=`<div class="row" style="margin-bottom:14px"><div class="seg" id="rc">${S.classes.map(x=>`<button type="button" data-c="${x.id}" class="${x.id===S.cls?'on':''}">${esc(x.name)}</button>`).join('')}</div><button class="btn ghost small" id="rf" type="button">تحديث</button></div>
+  ${!c?'<div class="panel"><p class="mute">أنشئ قسمًا أولًا.</p></div>':!st.length||!dv.length?'<div class="panel"><p class="mute">تظهر النتائج هنا عندما يكون في القسم تلاميذ وواجبات.</p></div>':`
+  <section class="panel"><h3>جدول ${esc(c.name)}</h3><p class="mute small-t" style="margin:4px 0 12px">أفضل نتيجة لكل تلميذ في كل واجب. الخلايا الفارغة: لم يُنجَز بعد.</p>
+  <div class="scroll"><table class="mx"><thead><tr><th>التلميذ</th>${dv.map(d=>`<th title="${esc(d.title)}">${esc(d.title.length>16?d.title.slice(0,15)+'…':d.title)}</th>`).join('')}<th>المعدّل</th><th>أنجز</th></tr></thead>
+  <tbody>${rows.map((r,k)=>`<tr><td><div class="row" style="flex-wrap:nowrap;gap:8px">${k<3&&r.avg>=0?`<span class="medal m${k+1}">${k+1}</span>`:''}<span class="sav" style="width:32px;height:32px">${N.avatar(r.s.avatar)}</span><b>${esc(r.s.name)}</b></div></td>${r.cells.map(x=>`<td>${x?`<span class="cell ${x.p>=.85?'g3':x.p>=.55?'g2':'g1'}" title="${x.n} محاولة">${Math.round(x.p*100)}%</span>`:'<span class="cell g0">—</span>'}</td>`).join('')}<td><b>${r.avg>=0?Math.round(r.avg*100)+'%':'—'}</b></td><td class="num">${r.done}/${dv.length}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="panel" style="margin-top:16px"><h3>آخر النتائج</h3>${recent.length?`<table class="stack" style="margin-top:8px"><thead><tr><th>التلميذ</th><th>الواجب</th><th>النتيجة</th><th>الوقت</th><th>التاريخ</th></tr></thead><tbody>${recent.map(r=>`<tr><td>${esc(sMap[r.student_id]?.name||'')}</td><td>${esc(dMap[r.devoir_id]?.title||'')}</td><td class="num">${r.score} / ${r.max}</td><td class="num">${N.mmss(r.secs)}</td><td class="num">${esc(new Date(r.created_at).toLocaleString('ar-MA',{dateStyle:'short',timeStyle:'short'}))}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">لا توجد نتائج بعد.</p>'}</section>`}`;
+  $$('#rc button').forEach(b=>b.onclick=()=>{S.cls=b.dataset.c;drawResults()});
+  $('#rf').onclick=async()=>{await reload();drawResults();toast('تم التحديث ✓')};
+}
+start();
+}
+</script>
+</body>
+</html>

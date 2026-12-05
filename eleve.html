@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نور – فضاء التلميذ</title>
+<meta name="description" content="فضاء التلميذ في نور: ادخل برمزك الشخصي وأنجز واجبات اللغة العربية وأنت تلعب.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/nour.css">
+<style>
+.login{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:clamp(24px,5vw,56px)}
+.login .mascot{position:static;width:min(220px,60%);justify-self:center}
+.codein{font-size:clamp(32px,6vw,46px);letter-spacing:.25em;text-align:center;font-weight:800;direction:ltr;min-height:80px;font-family:"Baloo Bhaijaan 2";text-transform:uppercase}
+.me{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-block:22px}
+.me .avb{width:92px;height:92px;border-radius:50%;border:4px solid var(--gold);padding:0;background:none;cursor:pointer;flex:none}
+.me .avb svg{width:100%;height:100%;display:block}
+.me h1{font-size:clamp(30px,5vw,44px);color:var(--gold)}
+.tot{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:var(--night2);border-radius:16px;padding:8px 16px;font-family:"Baloo Bhaijaan 2";font-size:28px;font-weight:800}
+.tot svg{width:32px;height:32px;fill:var(--gold)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.dc{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:10px;box-shadow:0 10px 30px -20px rgba(30,20,110,.5);border-inline-start:8px solid var(--k)}
+.dc .st{display:flex;gap:3px}.dc .st svg{width:26px;height:26px;fill:#d8d4f5}.dc .st svg.on{fill:var(--gold)}
+@media(max-width:700px){.login{grid-template-columns:1fr}.login .mascot{width:130px}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>وضع تجريبي: الرموز والنتائج محفوظة على هذا الجهاز فقط.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="نور"><svg viewBox="0 0 40 54" aria-hidden="true"><circle cx="20" cy="5" r="3.5" fill="none" stroke="#ffc83d" stroke-width="2.4"/><path d="M9 16Q20 4 31 16Z" fill="#ffc83d"/><path d="M8 17h24l4 13-4 14H8L4 30z" fill="#c98a12"/><path d="M11 19h18l3 11-3 12H11L8 30z" fill="#ffe597"/><path d="M8 44h24l-5 7H13z" fill="#ffc83d"/></svg>نور</a>
+  <nav class="nav" aria-label="القائمة"><a href="eleve.html" class="on">فضاء التلميذ</a><button class="ico" id="snd" type="button" aria-label="الصوت"></button></nav>
+</div></header>
+<main id="app"></main>
+<footer class="foot"><div class="wrap"><span class="q">العلم نور</span><span class="small-t">فضاء التلميذ</span></div></footer>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/store.js"></script>
+<script>
+{
+const {$,$$,esc,toast,SFX}=N,app=$('#app');
+let ME=null,CODE='',P=null;
+const starsOf=p=>p>=.85?3:p>=.55?2:p>0?1:0;
+const best=id=>{const r=ME.results.filter(x=>x.devoir_id===id);return r.length?Math.max(...r.map(x=>x.score/Math.max(1,x.max))):null};
+
+function viewLogin(err){
+  app.innerHTML=`<section class="sky">${N.skyStars(70,5)}<div class="wrap login">
+    <div class="panel"><h2>أهلًا بك في نور</h2><p class="mute" style="margin:6px 0 16px">اكتب رمزك الشخصي (6 حروف وأرقام) الذي أعطاك إياه أستاذك.</p>
+    <form id="lf"><input class="in codein" id="code" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="رمزي الشخصي" placeholder="ABC123">
+    ${err?`<p class="err" style="margin-top:10px">${esc(err)}</p>`:''}
+    <div class="row" style="margin-top:16px"><button class="btn gold" type="submit" id="lb">ادخل</button></div></form></div>
+    ${N.mascot()}</div></section>`;
+  const c=$('#code');c.focus();
+  c.oninput=()=>{c.value=c.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
+  $('#lf').onsubmit=e=>{e.preventDefault();if(c.value.length<6)return viewLogin('الرمز يتكوّن من 6 حروف وأرقام.');login(c.value)};
+}
+async function login(code,quiet){
+  if(!quiet)app.innerHTML='<div class="wrap pad"><p class="mute">جارٍ الدخول…</p></div>';
+  try{const r=await Store.studentLogin(code);if(!r){try{localStorage.removeItem('nour-code')}catch(e){}return viewLogin('لم نجد هذا الرمز. تأكّد منه مع أستاذك.')}
+    ME=r;CODE=Store.normCode(code);try{localStorage.setItem('nour-code',CODE)}catch(e){}if(!quiet)SFX.ok();viewDash()}
+  catch(e){viewLogin('تعذّر الاتصال. تحقّق من الإنترنت ثم أعد المحاولة.')}
+}
+function viewDash(){
+  const total=ME.devoirs.reduce((s,d)=>s+starsOf(best(d.id)||0),0),lvl=ME.klass.level||3;
+  app.innerHTML=`<section class="sky">${N.skyStars(50,9)}<div class="wrap me">
+    <button class="avb" id="avb" type="button" aria-label="غيّر صورتي">${N.avatar(ME.student.avatar)}</button>
+    <div><h1>أهلًا يا ${esc(ME.student.name)}</h1><p style="color:#d6d3fa">${esc(ME.klass.name)} · ${N.LEVELS[lvl]||''}</p></div>
+    <div class="tot" title="نجومي">${N.starSvg()}<span>${total}</span></div></div></section>
+  <div class="wrap pad">
+    <div class="row between" style="margin-bottom:14px"><h2>واجباتي</h2><button class="btn ghost small" id="out" type="button">لستُ ${esc(ME.student.name)} (خروج)</button></div>
+    ${ME.devoirs.length?`<div class="dgrid">${ME.devoirs.map((d,k)=>{const b=best(d.id),s=b==null?0:starsOf(b);return`<article class="dc" style="--k:${b==null?'var(--c1)':'var(--ok)'}">
+      <div class="row between"><h3>${esc(d.title)}</h3>${b==null?'<span class="badge" style="background:var(--c1);color:#fff">جديد</span>':'<span class="badge" style="background:var(--ok);color:#fff">أُنجز ✓</span>'}</div>
+      <p class="mute small-t">${d.questions.length} سؤالًا${d.due?' · آخر أجل: '+esc(new Date(d.due).toLocaleDateString('ar-MA')):''}</p>
+      <div class="row between"><div class="st">${[1,2,3].map(i=>N.starSvg(i<=s?'on':'')).join('')}</div>${b!=null?`<b>${Math.round(b*100)}%</b>`:''}</div>
+      <button class="btn ${b==null?'gold':'ghost'}" data-k="${k}" type="button">${b==null?'ابدأ الواجب ✦':'أعد المحاولة'}</button></article>`}).join('')}</div>`
+    :'<div class="panel"><p class="mute">لا توجد واجبات الآن. يمكنك التدرّب في انتظار واجب جديد.</p></div>'}
+    <div class="panel" style="margin-top:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3>تدرّب وحدك</h3><p class="mute">أسئلة جاهزة لمستواك، للتمرين فقط (لا تُرسَل إلى الأستاذ).</p></div><button class="btn teal" id="prac" type="button">ابدأ التمرين</button></div>
+  </div>`;
+  $$('[data-k]').forEach(b=>b.onclick=()=>play(ME.devoirs[+b.dataset.k],false));
+  $('#prac').onclick=()=>play({id:null,title:'تمرين حرّ',questions:N.shuffle(N.BANK[lvl]||N.BANK[3]).slice(0,8)},true);
+  $('#out').onclick=()=>{try{localStorage.removeItem('nour-code')}catch(e){}ME=null;viewLogin()};
+  $('#avb').onclick=()=>N.dialog(`<div class="row between"><h3>اختر صورتك</h3><button class="btn ghost small" data-close type="button">إغلاق</button></div><div class="avs" style="margin-top:14px">${N.AVATARS.map((n,i)=>`<button class="av ${i==ME.student.avatar?'on':''}" data-a="${i}" type="button" aria-label="${esc(n)}">${N.avatar(i)}</button>`).join('')}</div>`,(d,close)=>{
+    $$('[data-a]',d).forEach(b=>b.onclick=async()=>{ME.student.avatar=+b.dataset.a;SFX.pop();close();viewDash();try{await Store.setAvatar(CODE,ME.student.avatar)}catch(e){}})});
+}
+function play(dv,practice){
+  P={dv,practice,qs:dv.questions.map(q=>N.clone(q)),i:0,score:0,correct:0,res:[],start:Date.now()};N.music.start();drawQ();
+}
+function drawQ(){
+  const {dv,qs,i}=P,q=qs[i];
+  app.innerHTML=`<div class="wrap pad" style="max-width:920px">
+    <div class="row between" style="margin-bottom:12px"><div class="row"><span style="width:48px;height:48px;display:block">${N.avatar(ME.student.avatar)}</span><b class="disp" style="font-size:22px">${esc(dv.title)}</b></div>
+    <div class="row"><span class="badge">السؤال ${i+1} من ${qs.length}</span><span class="badge" style="background:var(--gold);color:#2a1f00">${P.score} نقطة</span><button class="btn ghost small" id="quit" type="button">توقّف</button></div></div>
+    <div class="starsrow" aria-label="النجوم">${qs.map((_,k)=>N.starSvg(P.res[k]===1?'on':P.res[k]>0?'half':k===i?'cur':'')).join('')}</div>
+    <div class="qcard" id="qc"></div><div id="fb" aria-live="polite"></div></div>`;
+  $('#quit').onclick=()=>{N.music.stop();viewDash()};
+  N.playQ(q,$('#qc'),(f,ok)=>{
+    P.res[i]=f;P.score+=Math.round(f*10);if(ok)P.correct++;
+    if(q.t!=='rain')ok?SFX.ok():SFX.bad();
+    $$('.starsrow svg')[i].setAttribute('class',f===1?'on':f>0?'half':'');
+    const at=N.answerText(q),last=i===qs.length-1;
+    $('#fb').innerHTML=`<div class="fb ${ok?'good':'badf'}"><span>${ok?esc(N.pick(N.PRAISE)):'لا بأس، نتعلّم من أخطائنا.'+(at?' الجواب: «'+esc(at)+'»':'')}</span><button class="btn ${ok?'teal':'gold'}" id="nx" type="button">${last?'شاهد النتيجة':'السؤال التالي ←'}</button></div>`;
+    $('#nx').focus();$('#nx').onclick=()=>{if(last)end();else{P.i++;drawQ()}};
+  });
+}
+async function end(){
+  N.music.stop();
+  const {dv,qs,score,correct,practice}=P,max=qs.length*10,secs=Math.round((Date.now()-P.start)/1000),s=starsOf(score/max);
+  app.innerHTML=`<section class="sky">${N.skyStars(60,3)}<div class="wrap pad"><div class="endbox" style="color:#fff">
+    <div class="bigstars">${[1,2,3].map(k=>N.starSvg(k<=s?'on':'')).join('')}</div>
+    <h2 style="color:var(--gold)">${s===3?'ما شاء الله يا '+esc(ME.student.name)+'! أضأت السماء كلها':s===2?'عمل جميل، واصل!':'بداية طيبة، حاول مرة أخرى'}</h2>
+    <p class="score-big">${score}<span style="font-size:.45em;color:#bdb8f0"> / ${max}</span></p>
+    <p>${correct} أجوبة صحيحة من ${qs.length} · الوقت ${N.mmss(secs)}</p>
+    <p id="sent" class="badge" style="background:var(--night2);color:#fff;font-size:16px">${practice?'تمرين حرّ: لا يُرسَل':'جارٍ إرسال نتيجتك إلى أستاذك…'}</p>
+    <div class="row" style="justify-content:center"><button class="btn gold" id="back" type="button">العودة إلى واجباتي</button><button class="btn onnight" id="again" type="button">أعد المحاولة</button></div>
+  </div></div></section>`;
+  SFX.win();if(s>=2)N.confetti();
+  $('#back').onclick=()=>login(CODE,true);
+  $('#again').onclick=()=>play(dv,practice);
+  if(!practice){const send=async()=>{try{await Store.submit(CODE,dv.id,{score,max,correct,total:qs.length,secs});$('#sent').textContent='وصلت نتيجتك إلى أستاذك ✓';ME.results.push({devoir_id:dv.id,score,max})}catch(e){const el=$('#sent');if(!el)return;el.innerHTML='تعذّر الإرسال. <button class="btn small gold" id="rs" type="button">أعد الإرسال</button>';$('#rs').onclick=()=>{el.textContent='جارٍ الإرسال…';send()}}};send()}
+}
+let saved='';try{saved=localStorage.getItem('nour-code')||''}catch(e){}
+saved?login(saved,true):viewLogin();
+}
+</script>
+</body>
+</html>
