@@ -9,7 +9,7 @@ const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Mat
 
 /* ---------- Supabase ---------- */
 let sb=null;
-async function cli(){if(sb)return sb;if(!window.supabase)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=res;s.onerror=()=>rej(new Error('تعذّر الاتصال بالإنترنت'));document.head.appendChild(s)});sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);return sb}
+async function cli(){if(sb)return sb;if(!window.supabase)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=res;s.onerror=()=>rej(new Error('تعذّر الاتصال بالإنترنت'));document.head.appendChild(s)});sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);return sb}
 const ok=r=>{if(r.error)throw new Error(r.error.message);return r.data};
 const Live={live:true,genCode,normCode,
   async session(){const c=await cli();const {data}=await c.auth.getSession();const u=data.session?.user;return u?{email:u.email,name:u.user_metadata?.name||''}:null},

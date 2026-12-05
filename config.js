@@ -1,10 +1,7 @@
-/* ⚙️ Réglages de Nour
-   1. Crée un projet gratuit sur https://supabase.com
-   2. Dans Supabase : Project Settings → API, copie « Project URL » et la clé « anon public »
-   3. Colle-les ci-dessous à la place des XXXX, puis enregistre.
-   Tant que ces valeurs restent XXXX, Nour fonctionne en MODE DÉMO
-   (les données restent seulement sur l'appareil utilisé). */
+/* ⚙️ Réglages de Nour : connexion à Supabase.
+   La clé « publishable » peut être publique : la sécurité vient des règles de supabase/schema.sql.
+   Ne mets JAMAIS ici la clé secrète (sb_secret_… ou service_role). */
 window.NOUR_CONFIG = {
-  SUPABASE_URL: "https://XXXX.supabase.co",
-  SUPABASE_ANON_KEY: "XXXX"
+  SUPABASE_URL: "https://fwgprcwkcrpxxrafdrdv.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_Vu19Fxrnt6ys8fJ3LeyZ6A_46WIMHMy"
 };
